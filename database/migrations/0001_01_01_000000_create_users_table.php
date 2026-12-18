@@ -13,12 +13,33 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+
+            $table->string('first_names', 100);
+            $table->string('last_names', 100);
+            $table->string('document_type', 12);
+            $table->string('document_number', 32);
+
+            $table->string('email', 254)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('phone', 32)->nullable();
+            $table->string('password', 255);
+
+            $table->string('administrative_status', 24);
+            $table->dateTime('disabled_at')->nullable();
+
+            $table->foreignId('disabled_by')
+                ->nullable()
+                ->constrained('users')
+                ->restrictOnDelete();
+
             $table->rememberToken();
+            $table->softDeletes();
             $table->timestamps();
+
+            $table->unique(
+                ['document_type', 'document_number'],
+                'uq_t1_pair'
+            );
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -42,8 +63,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };
