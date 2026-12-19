@@ -9,10 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'logbook_id',
-    'submitted_by',
     'document_id',
-    'version_number',
-    'submitted_at',
     'reported_starts_on',
     'reported_ends_on',
 ])]
@@ -35,7 +32,7 @@ class LogbookSubmission extends Model
 
     public function submittedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'submitted_by');
+        return $this->belongsTo(User::class, 'submitted_by')->withTrashed();
     }
 
     public function document(): BelongsTo

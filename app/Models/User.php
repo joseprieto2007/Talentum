@@ -41,7 +41,7 @@ class User extends Authenticatable
 
     public function disabledByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'disabled_by');
+        return $this->belongsTo(User::class, 'disabled_by')->withTrashed();
     }
 
     public function disabledUsers(): HasMany

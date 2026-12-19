@@ -8,14 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'uploaded_by',
     'training_group_id',
     'original_filename',
     'file_checksum',
     'template_version',
-    'status',
-    'started_at',
-    'finished_at',
 ])]
 class Import extends Model
 {
@@ -29,7 +25,7 @@ class Import extends Model
 
     public function uploadedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'uploaded_by');
+        return $this->belongsTo(User::class, 'uploaded_by')->withTrashed();
     }
 
     public function trainingGroup(): BelongsTo

@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable([
     'training_group_id',
     'instructor_id',
-    'assigned_by',
     'starts_at',
     'ends_at',
 ])]
@@ -35,6 +34,6 @@ class InstructorAssignment extends Model
 
     public function assignedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'assigned_by');
+        return $this->belongsTo(User::class, 'assigned_by')->withTrashed();
     }
 }

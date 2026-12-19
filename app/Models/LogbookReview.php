@@ -9,10 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'submission_id',
-    'reviewed_by',
     'decision',
     'observations',
-    'reviewed_at',
 ])]
 class LogbookReview extends Model
 {
@@ -30,7 +28,7 @@ class LogbookReview extends Model
 
     public function reviewedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'reviewed_by');
+        return $this->belongsTo(User::class, 'reviewed_by')->withTrashed();
     }
 
     public function reviewNotifications(): HasMany

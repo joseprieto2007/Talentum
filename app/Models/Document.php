@@ -9,16 +9,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
-    'uploaded_by',
     'original_name',
     'mime_type',
     'size_bytes',
     'checksum',
-    'private_storage_key',
-    'drive_item_id',
-    'sync_status',
-    'synced_at',
-    'last_sync_error',
 ])]
 #[Hidden([
     'private_storage_key',
@@ -36,7 +30,7 @@ class Document extends Model
 
     public function uploadedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'uploaded_by');
+        return $this->belongsTo(User::class, 'uploaded_by')->withTrashed();
     }
 
     public function submission(): HasOne

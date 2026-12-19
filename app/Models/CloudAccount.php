@@ -8,15 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-    'linked_by',
     'provider',
     'institutional_email',
     'tenant_id',
     'drive_id',
     'root_item_id',
-    'connection_status',
-    'linked_at',
-    'last_verified_at',
 ])]
 #[Hidden([
     'credential_reference',
@@ -39,6 +35,6 @@ class CloudAccount extends Model
 
     public function linkedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'linked_by');
+        return $this->belongsTo(User::class, 'linked_by')->withTrashed();
     }
 }

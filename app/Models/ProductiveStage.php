@@ -13,13 +13,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'company_id',
     'starts_on',
     'ends_on',
-    'activated_at',
-    'activated_by',
     'tutor_name',
     'tutor_email',
     'tutor_phone',
-    'bitacoras_folder_item_id',
-    'visitas_folder_item_id',
 ])]
 class ProductiveStage extends Model
 {
@@ -49,7 +45,7 @@ class ProductiveStage extends Model
 
     public function activatedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'activated_by');
+        return $this->belongsTo(User::class, 'activated_by')->withTrashed();
     }
 
     public function logbooks(): HasMany

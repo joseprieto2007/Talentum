@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'due_on',
     'scheduled_at',
     'carried_out_at',
-    'recorded_by',
     'observations',
     'document_id',
 ])]
@@ -34,7 +33,7 @@ class FollowUpVisit extends Model
 
     public function recordedByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'recorded_by');
+        return $this->belongsTo(User::class, 'recorded_by')->withTrashed();
     }
 
     public function document(): BelongsTo

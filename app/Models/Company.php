@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'city',
     'email',
     'phone',
-    'created_by',
 ])]
 class Company extends Model
 {
@@ -23,7 +22,7 @@ class Company extends Model
 
     public function createdByUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
     }
 
     public function productiveStages(): HasMany
