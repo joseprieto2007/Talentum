@@ -1,0 +1,6 @@
+Nombre: Ejecución completa protegida.
+Ventana: terminal en la raíz de Talentum.
+Comando visible:
+php artisan test --env=testing tests/Feature/Database
+Resultado de referencia: 50 casos aprobados, 112 aserciones.
+Destino: docs/database-testing/evidencias/pruebas/conjunto.png

@@ -1,0 +1,2 @@
+APP_ENV=testing; DB_CONNECTION=mysql; SELECT DATABASE()=talentum_testing (PDO escritura); configuración sin caché; DB_URL vacía
+MySQL: 26.10.0

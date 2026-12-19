@@ -1,0 +1,33 @@
+SELECT DATABASE() AS destino, VERSION() AS version_mysql
+{"destino":"talentum_testing","version_mysql":"26.10.0"}
+SELECT COUNT(*) AS tablas FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 0x42415345205441424c45
+{"tablas":31}
+SELECT constraint_type AS tipo, COUNT(*) AS cantidad FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() GROUP BY constraint_type ORDER BY constraint_type
+{"tipo":"CHECK","cantidad":13}
+{"tipo":"FOREIGN KEY","cantidad":32}
+{"tipo":"PRIMARY KEY","cantidad":31}
+{"tipo":"UNIQUE","cantidad":19}
+SELECT COUNT(*) AS indices FROM (SELECT table_name,index_name FROM information_schema.statistics WHERE table_schema = DATABASE() GROUP BY table_name,index_name) AS inventario
+{"indices":81}
+SELECT migration, batch FROM migrations ORDER BY id
+{"migration":"0001_01_01_000000_create_users_table","batch":1}
+{"migration":"0001_01_01_000001_create_cache_table","batch":1}
+{"migration":"0001_01_01_000002_create_jobs_table","batch":1}
+{"migration":"2026_12_18_232831_create_permission_tables","batch":1}
+{"migration":"2026_12_18_235438_create_training_programs_table","batch":1}
+{"migration":"2026_12_18_235727_create_training_groups_table","batch":1}
+{"migration":"2026_12_19_000106_create_instructor_assignments_table","batch":1}
+{"migration":"2026_12_19_000350_create_enrollments_table","batch":1}
+{"migration":"2026_12_19_000556_create_productive_stage_options_table","batch":1}
+{"migration":"2026_12_19_000739_create_companies_table","batch":1}
+{"migration":"2026_12_19_000949_create_productive_stages_table","batch":1}
+{"migration":"2026_12_19_001137_create_logbooks_table","batch":1}
+{"migration":"2026_12_19_001255_create_cloud_accounts_table","batch":1}
+{"migration":"2026_12_19_001453_create_documents_table","batch":1}
+{"migration":"2026_12_19_001805_create_logbook_submissions_table","batch":1}
+{"migration":"2026_12_19_001946_create_logbook_reviews_table","batch":1}
+{"migration":"2026_12_19_002220_create_follow_up_visits_table","batch":1}
+{"migration":"2026_12_19_002500_create_imports_table","batch":1}
+{"migration":"2026_12_19_021325_create_import_rows_table","batch":1}
+{"migration":"2026_12_19_021534_create_review_notifications_table","batch":1}
+{"migration":"2026_12_19_022325_create_activity_log_table","batch":1}
