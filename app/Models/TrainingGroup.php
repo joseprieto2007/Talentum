@@ -40,4 +40,9 @@ class TrainingGroup extends Model
     {
         return $this->hasMany(Enrollment::class, 'training_group_id');
     }
+
+    public function imports(): HasMany
+    {
+        return $this->hasMany(Import::class, 'training_group_id');
+    }
 }
