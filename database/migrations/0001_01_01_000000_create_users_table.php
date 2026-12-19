@@ -38,7 +38,7 @@ return new class extends Migration
 
             $table->unique(
                 ['document_type', 'document_number'],
-                'uq_t1_pair'
+                'uq_users_document_type_number'
             );
         });
 
