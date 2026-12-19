@@ -31,7 +31,8 @@ return new class extends Migration
 
         DB::statement('ALTER TABLE import_rows
             ADD CONSTRAINT chk_import_rows_number
-            CHECK (row_number >= 1)');
+            CHECK (`row_number` >= 1)'
+        );
     }
 
     public function down(): void
