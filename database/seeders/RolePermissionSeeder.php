@@ -20,6 +20,7 @@ class RolePermissionSeeder extends Seeder
                 'training_groups.assign',
                 'instructors.manage',
                 'apprentices.manage',
+                'productive_stage_options.manage',
                 'imports.create',
                 'dashboard.view',
                 'cloud_accounts.link',

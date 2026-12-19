@@ -20,6 +20,7 @@ class PermissionSeeder extends Seeder
             'instructors.manage',
             'apprentices.manage',
             'companies.manage',
+            'productive_stage_options.manage',
             'imports.create',
             'dashboard.view',
 
