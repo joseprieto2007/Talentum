@@ -2,40 +2,17 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
 use Spatie\Permission\Traits\HasRoles;
 
-/**
- * @property int $id
- * @property string $first_names
- * @property string $last_names
- * @property string $document_type
- * @property string $document_number
- * @property string $email
- * @property Carbon|null $email_verified_at
- * @property string|null $phone
- * @property string $password
- * @property string $administrative_status
- * @property Carbon|null $disabled_at
- * @property int|null $disabled_by
- * @property string|null $remember_token
- * @property Carbon|null $deleted_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property-read string $name
- */
 #[Fillable([
     'first_names',
     'last_names',
@@ -45,17 +22,14 @@ use Spatie\Permission\Traits\HasRoles;
     'phone',
     'password',
 ])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden([
+    'password',
+    'remember_token',
+])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes, HasRoles;
+    use HasFactory, HasRoles, Notifiable, SoftDeletes;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -65,42 +39,73 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Get the user's full name.
-     */
-    protected function name(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => trim(
-                $this->first_names.' '.$this->last_names
-            ),
-        );
-    }
-
-    /**
-     * Get the user's initials.
-     */
-    public function initials(): string
-    {
-        return Str::upper(
-            Str::substr(trim($this->first_names), 0, 1).
-            Str::substr(trim($this->last_names), 0, 1)
-        );
-    }
-
-    /**
-     * Get the user who disabled this account.
-     */
-    public function disabledBy(): BelongsTo
+    public function disabledByUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'disabled_by');
     }
 
-    /**
-     * Get the accounts disabled by this user.
-     */
     public function disabledUsers(): HasMany
     {
         return $this->hasMany(User::class, 'disabled_by');
+    }
+
+    public function instructorAssignments(): HasMany
+    {
+        return $this->hasMany(InstructorAssignment::class, 'instructor_id');
+    }
+
+    public function assignmentsMade(): HasMany
+    {
+        return $this->hasMany(InstructorAssignment::class, 'assigned_by');
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class, 'apprentice_id');
+    }
+
+    public function createdCompanies(): HasMany
+    {
+        return $this->hasMany(Company::class, 'created_by');
+    }
+
+    public function activatedStages(): HasMany
+    {
+        return $this->hasMany(ProductiveStage::class, 'activated_by');
+    }
+
+    public function linkedCloudAccount(): HasOne
+    {
+        return $this->hasOne(CloudAccount::class, 'linked_by');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class, 'uploaded_by');
+    }
+
+    public function submittedLogbooks(): HasMany
+    {
+        return $this->hasMany(LogbookSubmission::class, 'submitted_by');
+    }
+
+    public function reviewsPerformed(): HasMany
+    {
+        return $this->hasMany(LogbookReview::class, 'reviewed_by');
+    }
+
+    public function recordedVisits(): HasMany
+    {
+        return $this->hasMany(FollowUpVisit::class, 'recorded_by');
+    }
+
+    public function imports(): HasMany
+    {
+        return $this->hasMany(Import::class, 'uploaded_by');
+    }
+
+    public function reviewNotifications(): HasMany
+    {
+        return $this->hasMany(ReviewNotification::class, 'recipient_id');
     }
 }
