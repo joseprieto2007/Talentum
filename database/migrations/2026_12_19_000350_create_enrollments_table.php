@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -28,6 +29,10 @@ return new class extends Migration
                 'uq_enrollments_group_apprentice'
             );
         });
+        DB::statement('ALTER TABLE enrollments
+                ADD CONSTRAINT chk_enrollments_dates
+                CHECK (ended_at IS NULL OR ended_at >= enrolled_at)'
+        );
     }
 
     public function down(): void
