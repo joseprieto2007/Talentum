@@ -33,7 +33,7 @@ return [
      * If set to true, the subject relationship on activities
      * will include soft deleted models.
      */
-    'include_soft_deleted_subjects' => false,
+    'include_soft_deleted_subjects' => true,
 
     /*
      * This model will be used to log activity.
@@ -46,7 +46,14 @@ return [
      * These attributes will be excluded from logging for all models.
      * Model-specific exclusions via logExcept() are merged with these.
      */
-    'default_except_attributes' => [],
+    'default_except_attributes' => [
+        'password',
+        'remember_token',
+        'credential_reference',
+        'private_storage_key',
+        'last_sync_error',
+        'last_error',
+    ],
 
     /*
      * When enabled, activities are buffered in memory and inserted in a
