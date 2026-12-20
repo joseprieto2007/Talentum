@@ -13,6 +13,8 @@ class PermissionSeeder extends Seeder
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
         $permissions = [
+            ...RolePermissionSeeder::ADMINISTRATOR_PERMISSIONS,
+
             // Administrative management
             'training_programs.manage',
             'training_groups.manage',

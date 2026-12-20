@@ -9,13 +9,7 @@ class RoleSeeder extends Seeder
 {
     public function run(): void
     {
-        $roles = [
-            'administrador',
-            'instructor',
-            'aprendiz',
-        ];
-
-        foreach ($roles as $role) {
+        foreach (array_keys(RolePermissionSeeder::PERMISSIONS_BY_ROLE) as $role) {
             Role::findOrCreate($role, 'web');
         }
     }
