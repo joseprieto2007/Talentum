@@ -1,0 +1,152 @@
+D01 · 30b4dd0
+database/migrations/2026_12_19_021325_create_import_rows_table.php
+…
+            ADD CONSTRAINT chk_import_rows_number
+            CHECK (`row_number` >= 1)'
+        );
+    }
+
+D02 · 5107aa5
+config/database.php
+…
+
+    'default' => env('DB_CONNECTION', 'mysql'),
+
+phpunit.xml
+…
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_DATABASE" value="talentum_testing" force="true"/>
+        <env name="DB_URL" value=""/>
+
+D02 · a0a332f
+phpunit.xml
+…
+        <env name="DB_DATABASE" value="talentum_testing" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+
+D03 · 04ace0d
+database/migrations/2026_12_19_000350_create_enrollments_table.php
+…
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
+
+…
+        });
+        DB::statement('ALTER TABLE enrollments
+                ADD CONSTRAINT chk_enrollments_dates
+                CHECK (ended_at IS NULL OR ended_at >= enrolled_at)'
+        );
+    }
+
+D04–D05 · 7470662
+app/Models/CloudAccount.php
+…
+#[Fillable([
+    'provider',
+…
+    'root_item_id',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'linked_by')->withTrashed();
+    }
+app/Models/Company.php
+…
+    'phone',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+app/Models/Document.php
+…
+#[Fillable([
+    'original_name',
+…
+    'checksum',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'uploaded_by')->withTrashed();
+    }
+app/Models/FollowUpVisit.php
+…
+    'carried_out_at',
+    'observations',
+…
+    {
+        return $this->belongsTo(User::class, 'recorded_by')->withTrashed();
+    }
+app/Models/Import.php
+…
+#[Fillable([
+    'training_group_id',
+…
+    'template_version',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'uploaded_by')->withTrashed();
+    }
+app/Models/InstructorAssignment.php
+…
+    'instructor_id',
+    'starts_at',
+…
+    {
+        return $this->belongsTo(User::class, 'assigned_by')->withTrashed();
+    }
+app/Models/LogbookReview.php
+…
+    'submission_id',
+    'decision',
+    'observations',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'reviewed_by')->withTrashed();
+    }
+app/Models/LogbookSubmission.php
+…
+    'logbook_id',
+    'document_id',
+    'reported_starts_on',
+…
+    {
+        return $this->belongsTo(User::class, 'submitted_by')->withTrashed();
+    }
+app/Models/ProductiveStage.php
+…
+    'ends_on',
+    'tutor_name',
+…
+    'tutor_phone',
+])]
+…
+    {
+        return $this->belongsTo(User::class, 'activated_by')->withTrashed();
+    }
+app/Models/User.php
+…
+    {
+        return $this->belongsTo(User::class, 'disabled_by')->withTrashed();
+    }
+
+D06 · bf73e62
+composer.json
+…
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.17",
+
+D07 · 0fb4de1
+database/seeders/DatabaseSeeder.php
+…
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+…
+    {
+        //
+    }

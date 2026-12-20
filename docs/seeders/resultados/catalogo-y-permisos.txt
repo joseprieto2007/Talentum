@@ -1,0 +1,71 @@
+2026-12-19T12:39:59-05:00
+Inicial: {'roles': 3, 'permissions': 20, 'links': 24, 'options': 0}
+Ejecución 1
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=RoleSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\RoleSeeder ........................................ RUNNING  
+  Database\Seeders\RoleSeeder ..................................... 11 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=PermissionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\PermissionSeeder .................................. RUNNING  
+  Database\Seeders\PermissionSeeder ............................... 21 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=RolePermissionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\RolePermissionSeeder .............................. RUNNING  
+  Database\Seeders\RolePermissionSeeder ........................... 27 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=ProductiveStageOptionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\ProductiveStageOptionSeeder ....................... RUNNING  
+  Database\Seeders\ProductiveStageOptionSeeder .................... 12 ms DONE
+Código de salida: 0
+Totales: {'roles': 3, 'permissions': 21, 'links': 25, 'options': 3}
+Permisos por rol: {'administrador': 11, 'instructor': 10, 'aprendiz': 4}
+Exclusividad: productive_stage_options.manage → administrador; matriz previa conservada.
+Alternativas (código, nombre, requiere empresa, activa): [('APPRENTICESHIP_CONTRACT', 'Contrato de aprendizaje', True, True), ('INTERNSHIP', 'Pasantía', True, True), ('PRODUCTIVE_PROJECT', 'Proyecto productivo', False, True)]
+Ejecución 2
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=RoleSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\RoleSeeder ........................................ RUNNING  
+  Database\Seeders\RoleSeeder ..................................... 10 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=PermissionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\PermissionSeeder .................................. RUNNING  
+  Database\Seeders\PermissionSeeder ............................... 13 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=RolePermissionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\RolePermissionSeeder .............................. RUNNING  
+  Database\Seeders\RolePermissionSeeder ........................... 26 ms DONE
+Código de salida: 0
+testing / PDO de escritura: talentum_testing
+php artisan db:seed --class=ProductiveStageOptionSeeder --env=testing --no-interaction
+INFO  Seeding database.  
+
+  Database\Seeders\ProductiveStageOptionSeeder ....................... RUNNING  
+  Database\Seeders\ProductiveStageOptionSeeder ..................... 9 ms DONE
+Código de salida: 0
+Totales: {'roles': 3, 'permissions': 21, 'links': 25, 'options': 3}
+Permisos por rol: {'administrador': 11, 'instructor': 10, 'aprendiz': 4}
+Exclusividad: productive_stage_options.manage → administrador; matriz previa conservada.
+Alternativas (código, nombre, requiere empresa, activa): [('APPRENTICESHIP_CONTRACT', 'Contrato de aprendizaje', True, True), ('INTERNSHIP', 'Pasantía', True, True), ('PRODUCTIVE_PROJECT', 'Proyecto productivo', False, True)]
+Ambas ejecuciones produjeron filas y asociaciones idénticas.
+Transacción: se conservaron nombre, obligatoriedad modificada, estado inactivo y alternativa adicional.
+Reversión verificada: catálogo final idéntico al de la segunda ejecución, sin datos ficticios permanentes.

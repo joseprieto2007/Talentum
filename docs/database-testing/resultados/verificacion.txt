@@ -1,0 +1,12 @@
+No syntax errors detected in tests/Pest.php
+No syntax errors detected in tests/TestCase.php
+No syntax errors detected in tests/Fixtures/IntegrityData.php
+No syntax errors detected in tests/Feature/Database/ImportIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/UserIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/CloudStorageIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/ReviewNotificationIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/FollowUpVisitIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/ProductiveStageIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/LogbookIntegrityTest.php
+No syntax errors detected in tests/Feature/Database/TrainingIntegrityTest.php
+{"tool":"pint","result":"passed"}{"tool":"pint","result":"passed"}

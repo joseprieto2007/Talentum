@@ -1,0 +1,37 @@
+Destino verificado con el PDO de escritura:
+APP_ENV=testing; DB_CONNECTION=mysql
+SELECT DATABASE()=talentum_testing; MySQL=8.0.46
+
+Pruebas existentes de integridad:
+50 aprobadas; 112 aserciones.
+
+Pruebas nuevas de seeders y comandos:
+24 aprobadas; 221 aserciones.
+
+Suite completa (incluye dos pruebas de ejemplo):
+76 aprobadas; 335 aserciones.
+
+Salida de php artisan db:seed (extracto):
+Database\Seeders\RoleSeeder                   DONE
+Database\Seeders\PermissionSeeder             DONE
+Database\Seeders\RolePermissionSeeder         DONE
+Database\Seeders\ProductiveStageOptionSeeder  DONE
+
+Salida de php artisan talentum:status:
+TALENTUM · Estado del sistema
++------------------------+------------------+
+| Comprobación           | Resultado        |
++------------------------+------------------+
+| Entorno                | testing          |
+| Conexión               | mysql (mysql)    |
+| Base de datos          | talentum_testing |
+| Migraciones            | 21/21            |
+| Roles                  | 4                |
+| Permisos               | 26               |
+| Asociaciones           | 32               |
+| Alternativas iniciales | 3                |
+| Alternativas totales   | 3                |
+| Superadministrador     | Pendiente        |
++------------------------+------------------+
+Estado de instalación: SUPERADMINISTRADOR PENDIENTE
+Ejecute php artisan talentum:install para crear la cuenta raíz.

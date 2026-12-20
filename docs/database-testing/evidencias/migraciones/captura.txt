@@ -1,0 +1,9 @@
+Nombre: Inventario del esquema de ensayo.
+Ventana: cliente MySQL con talentum_testing seleccionada.
+Comando visible:
+SELECT DATABASE(), constraint_type, COUNT(*)
+FROM information_schema.table_constraints
+WHERE constraint_schema = DATABASE() GROUP BY constraint_type;
+Resultado: talentum_testing; 31 PRIMARY KEY, 32 FOREIGN KEY,
+19 UNIQUE y 13 CHECK. No incluir paneles con credenciales.
+Destino: docs/database-testing/evidencias/migraciones/inventario.png
